@@ -1,0 +1,18 @@
+services: 
+  chatbox: 
+    build: . 
+    image: chatbox-so2:1.0 
+    container_name: chatbox 
+    ports: 
+      - "8080:80" 
+    restart: unless-stopped 
+    deploy: 
+      resources: 
+        limits: 
+          cpus: "0.50" 
+          memory: 64M 
+docker rm -f chatbox          # si sigue corriendo el de la Parte D 
+docker compose up -d --build 
+docker compose ps 
+docker compose logs -f        # Ctrl + C para salir 
+docker compose down           # detener y eliminar 
